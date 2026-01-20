@@ -1,0 +1,19 @@
+# Prevent directory listing
+Options -Indexes
+
+# Prevent access to config/log files
+<FilesMatch "\.(env|ini|log|sh|sql|bak)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Custom error pages
+ErrorDocument 403 /jobportal-v2/errors/403.php
+ErrorDocument 404 /jobportal-v2/errors/404.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
